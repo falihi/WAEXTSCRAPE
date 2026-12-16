@@ -1,0 +1,85 @@
+{
+  
+  "messageSuffixes": [
+    {
+      "id": 1,
+      "name": "PB",
+      "text": " - Minta Katalog PB"
+    },
+    {
+      "id": 2,
+      "name": "SL",
+      "text": " - Minta Katalog Smart Lock"
+    },
+    {
+      "id": 3,
+      "name": "MM",
+      "text": " - Minta Katalog MEVVAH Marmer"
+    },
+    {
+      "id": 4,
+      "name": "FLT",
+      "text": " - Minta Katalog MEVVAH Fluted"
+    },
+    {
+      "id": 5,
+      "name": "Wallboard",
+      "text": " - Minta Katalog MEVVAH Wallboard"
+    },
+    {
+      "id": 6,
+      "name": "HLW",
+      "text": " - Minta Katalog MEVVAH Hollow"
+    },
+    {
+      "id": 7,
+      "name": "ALM",
+      "text": " - Minta Katalog ALUMINOS"
+    },
+    {
+      "id": 8,
+      "name": "Garasi",
+      "text": " - Minta Katalog Garasi"
+    },
+    {
+      "id": 9,
+      "name": "Firedoor",
+      "text": " - Minta Katalog Firedoor"
+    }
+  ],
+  "soaList": [
+    {
+      "id": 1,
+      "name": "SEO Robot",
+      "value": "SEO Robot"
+    },
+    {
+      "id": 2,
+      "name": "MPFB",
+      "value": "MPFB"
+    }
+  ],
+  "tsList": [
+    { "id": 1, "name": "Silfi-SPV-JKT", "value": "Silfi-SPV-JKT" },
+    { "id": 2, "name": "Ahmad-TS-JKT", "value": "Ahmad-TS-JKT" },
+    { "id": 3, "name": "Aidil-TS-JKT", "value": "Aidil-TS-JKT" },
+    { "id": 4, "name": "Aldio-TS-JKT", "value": "Aldio-TS-JKT" },
+    { "id": 5, "name": "Ali-TS-JKT", "value": "Ali-TS-JKT" },
+    { "id": 6, "name": "Anggia-TS-JKT", "value": "Anggia-TS-JKT" },
+    { "id": 7, "name": "Dinda-TS-JKT", "value": "Dinda-TS-JKT" },
+    { "id": 8, "name": "Dita-TS-JKT", "value": "Dita-TS-JKT" },
+    { "id": 9, "name": "Gea-TS-JKT", "value": "Gea-TS-JKT" },
+    { "id": 10, "name": "Ilham-TS-JKT", "value": "Ilham-TS-JKT" },
+    { "id": 11, "name": "Jaka-TS-JKT", "value": "Jaka-TS-JKT" },
+    { "id": 12, "name": "Mika-TS-JKT", "value": "Mika-TS-JKT" },
+    { "id": 13, "name": "Nilam-TS-JKT", "value": "Nilam-TS-JKT" },
+    { "id": 14, "name": "Putera-TS-JKT", "value": "Putera-TS-JKT" },
+    { "id": 15, "name": "Putri-TS-JKT", "value": "Putri-TS-JKT" },
+    { "id": 16, "name": "Rio-TS-JKT", "value": "Rio-TS-JKT" },
+    { "id": 17, "name": "Sehu-TS-JKT", "value": "Sehu-TS-JKT" },
+    { "id": 18, "name": "Sintani-TS-JKT", "value": "Sintani-TS-JKT" },
+    { "id": 19, "name": "Yevi-TS-JKT", "value": "Yevi-TS-JKT" },
+    { "id": 20, "name": "Fera-TS-JKT", "value": "Fera-TS-JKT" },
+    { "id": 21, "name": "Winda-TS-JKT", "value": "Winda-TS-JKT" }
+  ]
+}

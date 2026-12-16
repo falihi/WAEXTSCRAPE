@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>WA Data with Config Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 100%;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 15px;
+            margin: -15px -15px 15px -15px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        h1 {
+            font-size: 18px;
+            margin: 0;
+        }
+        
+        .config-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .config-section {
+            margin-bottom: 15px;
+        }
+        
+        .config-section h3 {
+            margin-bottom: 8px;
+            color: #25D366;
+            font-size: 14px;
+        }
+        
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .input-wrapper {
+            margin-bottom: 10px;
+        }
+        
+        .input-label {
+            display: block;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            background: white;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #25D366;
+        }
+        
+        .control-panel {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin: 0 3px;
+        }
+        
+        .btn:hover {
+            background: #128C7E;
+            transform: translateY(-1px);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-config {
+            background: #3498db;
+        }
+        
+        .btn-config:hover {
+            background: #2980b9;
+        }
+        
+        .btn-edit {
+            background: #f39c12;
+        }
+        
+        .btn-edit:hover {
+            background: #e67e22;
+        }
+        
+        .config-editor {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .editor-section {
+            margin-bottom: 0;
+        }
+
+        /* ===== CRUD Config Editor ===== */
+        .crud-header {
+            padding: 12px 14px 10px;
+            border-bottom: 1px solid #e8edf2;
+        }
+
+        .crud-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .crud-title-row h3 {
+            font-size: 13px;
+            color: #25D366;
+            margin: 0;
+        }
+
+        .crud-close-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: #999;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 2px;
+        }
+
+        .crud-close-btn:hover { color: #e74c3c; }
+
+        .crud-type-select {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1.5px solid #dde3ea;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f8fafc;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .crud-type-select:focus {
+            outline: none;
+            border-color: #25D366;
+        }
+
+        .crud-table-wrap {
+            max-height: 260px;
+            overflow-y: auto;
+            border-bottom: 1px solid #e8edf2;
+        }
+
+        .crud-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        .crud-table thead tr {
+            background: #f0faf4;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .crud-table th {
+            padding: 7px 8px;
+            text-align: left;
+            font-weight: 700;
+            color: #128C7E;
+            border-bottom: 2px solid #25D366;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .crud-table td {
+            padding: 3px 4px;
+            border-bottom: 1px solid #f0f4f7;
+            vertical-align: middle;
+        }
+
+        .crud-table tr:hover td {
+            background: #f0faf4;
+        }
+
+        .crudNamaInput,
+        .crudValueInput,
+        .crudTextInput {
+            width: 100%;
+            padding: 4px 6px;
+            border: 1px solid #dde3ea;
+            border-radius: 3px;
+            font-size: 12px;
+            font-family: inherit;
+            background: white;
+            color: #333;
+            box-sizing: border-box;
+            transition: border 0.15s;
+        }
+
+        .crudNamaInput:focus,
+        .crudValueInput:focus,
+        .crudTextInput:focus {
+            outline: none;
+            border-color: #25D366;
+        }
+
+        .crud-delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 4px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            margin: 0;
+            transition: background 0.15s;
+        }
+
+        .crud-delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        .crud-empty {
+            text-align: center;
+            padding: 30px 20px;
+            color: #aaa;
+            font-size: 12px;
+        }
+
+        .crud-empty span { font-size: 28px; display: block; margin-bottom: 6px; }
+
+        .crud-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            gap: 8px;
+        }
+
+        .btn-crud-add {
+            background: #f0faf4;
+            color: #25D366;
+            border: 1.5px dashed #25D366;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-crud-add:hover { background: #d5f5e3; }
+
+        .crud-footer-right {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-crud-save {
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-crud-save:hover { background: #128C7E; }
+
+        .btn-crud-cancel {
+            background: #f4f6f8;
+            color: #666;
+            border: 1px solid #dde3ea;
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .btn-crud-cancel:hover { background: #eaeef2; }
+
+        .editor-actions {
+            display: none; /* hidden — replaced by crud-footer */
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+        
+        .result-container {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+        
+        .result-success {
+            border-left: 4px solid #25D366;
+        }
+        
+        .result-error {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .result-waiting {
+            border-left: 4px solid #f39c12;
+        }
+        
+        .result-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .data-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .data-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 2px;
+        }
+        
+        .data-value {
+            color: #333;
+            word-break: break-all;
+        }
+        
+        .xpath-results {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .xpath-item {
+            background: #e3f2fd;
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 11px;
+        }
+        
+        .xpath-status {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .success { color: #27ae60; }
+        .error { color: #e74c3c; }
+        .waiting { color: #f39c12; }
+        
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            max-height: 360px;
+            overflow-y: auto;
+            margin-top: 10px;
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .data-table th {
+            background: #25D366;
+            color: white;
+            padding: 7px 5px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+        }
+        
+        .data-table td {
+            padding: 6px 5px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+        
+        .empty-state div {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .copy-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+        
+        .config-info {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .instruction {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 WA Data with Manual Input</h1>
+        </div>
+        
+        <div class="config-panel">
+            <div class="config-section">
+                <h3>⚙️ Input Data Manual</h3>
+                <div class="input-group">
+                    <div class="input-wrapper full-width">
+                        <label class="input-label">SOA:</label>
+                        <select id="soa-select">
+                            <option value="">Loading SOA...</option>
+                        </select>
+                        <div class="config-info">Pilih SOA dari config.json</div>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label class="input-label">Kota:</label>
+                        <input type="text" id="kota-input" placeholder="Masukkan kota...">
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <label class="input-label">Provinsi:</label>
+                        <input type="text" id="provinsi-input" placeholder="Masukkan provinsi...">
+                    </div>
+                    
+                    <div class="input-wrapper full-width">
+                        <label class="input-label">Akhiran Pesan:</label>
+                        <select id="suffix-select">
+                            <option value="">Loading akhiran...</option>
+                        </select>
+                        <div class="config-info">Pilih akhiran dari config.json</div>
+                    </div>
+
+                    <div class="input-wrapper full-width">
+                        <label class="input-label">TS (Follow Up):</label>
+                        <select id="ts-select">
+                            <option value="">Loading TS...</option>
+                        </select>
+                        <div class="config-info">Pilih TS dari config.json</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Config Editor Panel — CRUD Table -->
+        <div class="config-editor" id="config-editor">
+            <div class="editor-section">
+                <div class="crud-header">
+                    <div class="crud-title-row">
+                        <h3 id="editor-title">📝 Edit Konfigurasi</h3>
+                        <button type="button" class="crud-close-btn btn-cancel-editor" aria-label="Tutup editor">✕</button>
+                    </div>
+                    <select id="config-type-select" class="crud-type-select">
+                        <option value="messageSuffixes">✏️ Akhiran Pesan</option>
+                        <option value="soaList">🏢 SOA</option>
+                        <option value="tsList">📋 TS</option>
+                    </select>
+                </div>
+
+                <!-- CRUD Table -->
+                <div class="crud-table-wrap">
+                    <table class="crud-table" id="crud-table">
+                        <thead id="crud-thead"></thead>
+                        <tbody id="crud-tbody"></tbody>
+                    </table>
+                    <div id="crud-empty" class="crud-empty" style="display:none;">
+                        <span>📭</span><p>Belum ada data. Klik "+ Tambah" untuk mulai.</p>
+                    </div>
+                </div>
+
+                <div class="crud-footer">
+                    <button type="button" class="btn-crud-add" id="crud-add-btn">＋ Tambah Baris</button>
+                    <div class="crud-footer-right">
+                        <button type="button" class="btn-crud-save btn-save-config">💾 Simpan</button>
+                        <button type="button" class="btn-crud-cancel btn-cancel-editor">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <button id="extract-btn" class="btn">
+                🔄 Ambil Data WA
+            </button>
+            <button id="edit-config-btn" class="btn btn-edit">
+                📝 Edit Konfigurasi
+            </button>
+            <button id="reload-config-btn" class="btn btn-config">
+                🔄 Reload Konfigurasi
+            </button>
+            <button id="reset-storage-btn" class="btn btn-danger" style="font-size:11px;">
+                🗑️ Reset Storage
+            </button>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <div class="empty-state">
+                <div>📋</div>
+                <p>Pilih SOA dan akhiran pesan</p>
+                <p>lalu klik "Ambil Data WA"</p>
+            </div>
+        </div>
+        
+        <div class="result-container">
+            <h3>Data Terkumpul:</h3>
+            <div class="table-wrap">
+                <table class="data-table" id="data-table">
+                    <thead>
+                        <tr>
+                            <th width="30">No</th>
+                            <th width="70">Tanggal</th>
+                            <th width="80">SOA</th>
+                            <th width="100">Nama</th>
+                            <th width="100">Email</th>
+                            <th width="80">Nomor</th>
+                            <th width="80">Kota</th>
+                            <th width="80">Provinsi</th>
+                            <th>Pesan</th>
+                            <th width="70">TS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Data akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="empty-table" class="empty-state" style="display: none;">
+                <div>📭</div>
+                <p>Belum ada data yang terkumpul</p>
+            </div>
+            <div style="text-align: center; margin-top: 15px;">
+                <button id="copy-all-btn" class="btn btn-success" style="display: none;">
+                    📋 Salin Semua Data
+                </button>
+                <button id="clear-data-btn" class="btn btn-danger" style="display: none; margin-left: 10px;">
+                    🗑️ Hapus Semua Data
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="sidepanel.js"></script>
+</body>
+</html>
