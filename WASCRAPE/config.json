@@ -1,0 +1,413 @@
+{
+  "messageSuffixes": [
+    {
+      "id": 1,
+      "name": "baja",
+      "text": "- Minta Katalog PB"
+    },
+    {
+      "id": 2,
+      "name": "Smart lock",
+      "text": "- Minta Katalog Smart Lock"
+    },
+    {
+      "id": 3,
+      "name": "Mevvah",
+      "text": "- Minta Katalog MEVVAH"
+    },
+    {
+      "id": 4,
+      "name": "aluminos",
+      "text": "- Minta Katalog ALUMINOS"
+    },
+    {
+      "id": 5,
+      "name": "Garasi",
+      "text": "- Minta Katalog Garasi"
+    },
+    {
+      "id": 6,
+      "name": "Firedoor",
+      "text": "- Minta Katalog Firedoor"
+    },
+    {
+      "id": 7,
+      "name": "Arya",
+      "text": "- Halo! Bisa minta info lebih lanjut tentang ini?"
+    },
+    {
+      "id": 8,
+      "name": "tes",
+      "text": "tes"
+    }
+  ],
+  "soaList": [
+    {
+      "id": 1,
+      "name": "Robot",
+      "value": "SEO Robot"
+    },
+    {
+      "id": 2,
+      "name": "BAJA ID",
+      "value": "GOOGLE-PBF CO ID"
+    },
+    {
+      "id": 3,
+      "name": "GOOGLE-PBF COM",
+      "value": "GOOGLE-PBF COM"
+    },
+    {
+      "id": 4,
+      "name": "MEVVAH",
+      "value": "GOOGLE-MEVVAH"
+    },
+    {
+      "id": 5,
+      "name": "SMART LOCK",
+      "value": "GOOGLE-SMART LOCK"
+    },
+    {
+      "id": 6,
+      "name": "ALUMINOS",
+      "value": "GOOGLE-ALUMINOS"
+    },
+    {
+      "id": 7,
+      "name": "JBS",
+      "value": "GOOGLE-JBS"
+    },
+    {
+      "id": 8,
+      "name": "PMINIMALIS",
+      "value": "GOOGLE-PINTUMINIMALIS"
+    },
+    {
+      "id": 9,
+      "name": "PAluminium",
+      "value": "GOOGLE-PintuAluminium"
+    },
+    {
+      "id": 10,
+      "name": "Palembang",
+      "value": "GOOGLE-PB.PLM"
+    },
+    {
+      "id": 11,
+      "name": "Padang",
+      "value": "GOOGLE-PB.PDG"
+    },
+    {
+      "id": 12,
+      "name": "Tangerang",
+      "value": "GOOGLE-PB.TNG"
+    },
+    {
+      "id": 13,
+      "name": "Jakarta",
+      "value": "GOOGLE-PB.JKT"
+    },
+    {
+      "id": 14,
+      "name": "samarinda",
+      "value": "GOOGLE-PB.SRI"
+    },
+    {
+      "id": 15,
+      "name": "medan",
+      "value": "GOOGLE-PB.MDN"
+    },
+    {
+      "id": 16,
+      "name": "pematangsiantar",
+      "value": "GOOGLE-PB.PMS"
+    },
+    {
+      "id": 17,
+      "name": "bandung",
+      "value": "GOOGLE-PB.BDG"
+    },
+    {
+      "id": 18,
+      "name": "pekanbaru",
+      "value": "GOOGLE-PB.PKU"
+    },
+    {
+      "id": 19,
+      "name": "PBaja",
+      "value": "GOOGLE-PintuBaja"
+    },
+    {
+      "id": 20,
+      "name": "solo",
+      "value": "GOOGLE-PB.SLO"
+    },
+    {
+      "id": 21,
+      "name": "semarang",
+      "value": "GOOGLE-PB.SMR"
+    },
+    {
+      "id": 22,
+      "name": "PBIndonesia",
+      "value": "GOOGLE-PintuBajaIndonesia"
+    },
+    {
+      "id": 23,
+      "name": "surabaya",
+      "value": "GOOGLE-PB.SUB"
+    },
+    {
+      "id": 24,
+      "name": "Denpasar",
+      "value": "GOOGLE-PB.DPS"
+    },
+    {
+      "id": 25,
+      "name": "PGarasi",
+      "value": "GOOGLE-PintuGarasi"
+    },
+    {
+      "id": 26,
+      "name": "pontianak",
+      "value": "GOOGLE-PB.PTK"
+    },
+    {
+      "id": 27,
+      "name": "banjarmasin",
+      "value": "GOOGLE-PB.BDJ"
+    },
+    {
+      "id": 28,
+      "name": "PBcoid",
+      "value": "GOOGLE-PintuBajacoid"
+    },
+    {
+      "id": 29,
+      "name": "kendari",
+      "value": "GOOGLE-PB.KDI"
+    },
+    {
+      "id": 30,
+      "name": "lampung",
+      "value": "GOOGLE-PB.BDL"
+    },
+    {
+      "id": 31,
+      "name": "makassar",
+      "value": "GOOGLE-PB.UPG"
+    },
+    {
+      "id": 32,
+      "name": "balikpapan",
+      "value": "GOOGLE-PB.BPN"
+    },
+    {
+      "id": 33,
+      "name": "PMinimalisMurah",
+      "value": "GOOGLE-PintuMinimalisMurah"
+    },
+    {
+      "id": 34,
+      "name": "PModern",
+      "value": "GOOGLE-PintuModern"
+    },
+    {
+      "id": 35,
+      "name": "PFireDoor",
+      "value": "GOOGLE-PintuFireDoor"
+    },
+    {
+      "id": 36,
+      "name": "cirebon",
+      "value": "GOOGLE-PB.CBN"
+    },
+    {
+      "id": 37,
+      "name": "PBTerbaik",
+      "value": "GOOGLE-PintuBajaTerbaik"
+    },
+    {
+      "id": 38,
+      "name": "PRumahTerbaru",
+      "value": "GOOGLE-PintuRumahTerbaru"
+    },
+    {
+      "id": 39,
+      "name": "PBesiCoId",
+      "value": "GOOGLE-PintuBesiCoId"
+    },
+    {
+      "id": 40,
+      "name": "ModelPintuRumah",
+      "value": "GOOGLE-ModelPintuRumah"
+    },
+    {
+      "id": 41,
+      "name": "PMinimalisMurah",
+      "value": "GOOGLE-PintuMinimalisMurah"
+    },
+    {
+      "id": 42,
+      "name": "PBModern",
+      "value": "GOOGLE-PintuBajaModern"
+    },
+    {
+      "id": 43,
+      "name": "PRumahKuat",
+      "value": "GOOGLE-PintuRumahKuat"
+    },
+    {
+      "id": 44,
+      "name": "PBMurah",
+      "value": "GOOGLE-PintuBajaMurah"
+    },
+    {
+      "id": 45,
+      "name": "DesainPintu",
+      "value": "GOOGLE-DesainPintu"
+    },
+    {
+      "id": 46,
+      "name": "PBTerdekat",
+      "value": "GOOGLE-PintuBajaTerdekat"
+    },
+    {
+      "id": 47,
+      "name": "PAntiMaling",
+      "value": "GOOGLE-PintuAntiMaling"
+    },
+    {
+      "id": 48,
+      "name": "PTerkuat",
+      "value": "GOOGLE-PintuTerkuat"
+    },
+    {
+      "id": 49,
+      "name": "PBMinimalis",
+      "value": "GOOGLE-PintuBajaMinimalis"
+    },
+    {
+      "id": 50,
+      "name": "sorong",
+      "value": "GOOGLE-PB.SOQ"
+    },
+    {
+      "id": 51,
+      "name": "palu",
+      "value": "GOOGLE-PB.PLU"
+    },
+    {
+      "id": 52,
+      "name": "tes",
+      "value": "tes"
+    }
+  ],
+  "tsList": [
+    {
+      "id": 1,
+      "name": "Hapipi-TS-JKT",
+      "value": "Hapipi-TS-JKT"
+    },
+    {
+      "id": 2,
+      "name": "Aidil-TS-JKT",
+      "value": "Aidil-TS-JKT"
+    },
+    {
+      "id": 3,
+      "name": "Aldio-TS-JKT",
+      "value": "Aldio-TS-JKT"
+    },
+    {
+      "id": 4,
+      "name": "Ali-TS-JKT",
+      "value": "Ali-TS-JKT"
+    },
+    {
+      "id": 5,
+      "name": "Anggia-TS-JKT",
+      "value": "Anggia-TS-JKT"
+    },
+    {
+      "id": 6,
+      "name": "Dinda-TS-JKT",
+      "value": "Dinda-TS-JKT"
+    },
+    {
+      "id": 7,
+      "name": "Dita-TS-JKT",
+      "value": "Dita-TS-JKT"
+    },
+    {
+      "id": 8,
+      "name": "Gea-TS-JKT",
+      "value": "Gea-TS-JKT"
+    },
+    {
+      "id": 9,
+      "name": "Ilham-TS-JKT",
+      "value": "Ilham-TS-JKT"
+    },
+    {
+      "id": 10,
+      "name": "Jaka-TS-JKT",
+      "value": "Jaka-TS-JKT"
+    },
+    {
+      "id": 11,
+      "name": "Mika-TS-JKT",
+      "value": "Mika-TS-JKT"
+    },
+    {
+      "id": 12,
+      "name": "Nilam-TS-JKT",
+      "value": "Nilam-TS-JKT"
+    },
+    {
+      "id": 13,
+      "name": "Putri-TS-JKT",
+      "value": "Putri-TS-JKT"
+    },
+    {
+      "id": 14,
+      "name": "Rio-TS-JKT",
+      "value": "Rio-TS-JKT"
+    },
+    {
+      "id": 15,
+      "name": "Sehu-TS-JKT",
+      "value": "Sehu-TS-JKT"
+    },
+    {
+      "id": 16,
+      "name": "Sintani-TS-JKT",
+      "value": "Sintani-TS-JKT"
+    },
+    {
+      "id": 17,
+      "name": "Yevi-TS-JKT",
+      "value": "Yevi-TS-JKT"
+    },
+    {
+      "id": 18,
+      "name": "Fera-TS-JKT",
+      "value": "Makhfirah-TS-JKT"
+    },
+    {
+      "id": 19,
+      "name": "Winda-TS-JKT",
+      "value": "Winda-TS-JKT"
+    },
+    {
+      "id": 20,
+      "name": "Diana-TS-JKT",
+      "value": "Diana-TS-JKT"
+    },
+    {
+      "id": 21,
+      "name": "tes",
+      "value": "tes"
+    }
+  ]
+}
